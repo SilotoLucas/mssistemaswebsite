@@ -147,7 +147,7 @@
 .ms-hero__car .ms-car__slide { display: grid; }
 .ms-hs { display: grid; gap: clamp(12px, 2.4vh, 24px); min-width: 0; }
 .ms-hs__stage { position: relative; container-type: size; width: 100%; height: clamp(260px, 46vh, 470px); display: grid; place-items: center; }
-.ms-hs__stage .ms-pdv { height: 100%; align-content: center; transform: translate(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -6px)); transition: transform 500ms var(--ease-out-expo); }
+.ms-hs__stage .ms-pdv { height: 100%; align-content: center; }
 .ms-hs__stage .ms-pdv--sb .ms-pdv__logo { width: auto; max-width: 100%; height: calc(100cqh - 112px); max-height: 320px; }
 .ms-hs__stage { --duo-h: 100cqh; }
 .ms-hs__stage .ms-pdv--dash .ms-pdv__chip--a { left: 0; bottom: 3%; }

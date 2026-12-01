@@ -548,7 +548,7 @@ Quem está avaliando o projeto não gostou da logo 3D no cabeçalho.
   - Ao rolar, a barra encolhe (de 84 para 70 px no desktop) e ganha sombra.
   - A logo tem 62 px de altura no desktop, para que "consultoria & sistemas" fique legível.
 - **Dashboard:** a moldura imitava um navegador, mas não se parecia com o Chrome e mostrava o endereço errado (`indicadores`, o certo agora é `gestor`). Ela virou `ScreenFrame`, só a tela com bordas arredondadas e sombra, sem barra nem endereço.
-- **Pendente:** o link "MS Dashboard" em "Acessar sistemas" ainda aponta para `indicadores.mssistemas.com.br`, até o dono do projeto passar o endereço novo.
+- **Pendente (resolvido em 01/12/2026):** o link "MS Dashboard" em "Acessar sistemas" apontava para `indicadores.mssistemas.com.br`. Agora aponta para `https://gestor.mssistemas.com.br/index.php/login`, o endereço passado pelo dono do projeto.
 
 ## 050. Volta o cabeçalho flutuante, com a logo 2D compacta
 

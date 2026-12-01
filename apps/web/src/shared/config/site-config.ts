@@ -39,7 +39,7 @@ export const SYSTEM_ACCESS: readonly SystemAccess[] = [
   {
     name: 'MS Dashboard',
     description: 'Indicadores da sua empresa',
-    href: 'https://indicadores.mssistemas.com.br',
+    href: 'https://gestor.mssistemas.com.br/index.php/login',
   },
 ]
 

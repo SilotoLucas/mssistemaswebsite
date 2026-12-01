@@ -13,16 +13,6 @@ a.ms-pchip:hover { border-color: var(--sky); background: var(--ink-raised); }
 .ms-pchip__t strong { color: var(--white); font-size: 13px; font-weight: 700; }
 .ms-pchip__t small { color: var(--text-on-ink-muted); font-size: 12px; font-weight: 500; }
 
-.ms-pst { position: relative; isolation: isolate; width: 100%; max-width: 640px; margin-inline: auto; aspect-ratio: 1 / 0.92; }
-.ms-pst__glow { position: absolute; inset: 12% 0 0; z-index: -1; border-radius: var(--radius-full); background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 55%, transparent), transparent); filter: blur(34px); opacity: 0.85; }
-.ms-pst__pc { position: absolute; right: 0; top: 17%; width: 91%; transform: translate(calc(var(--tx, 0) * -10px), calc(var(--ty, 0) * -8px)); transition: transform 500ms var(--ease-out-expo); animation: ms-float-a 9s ease-in-out infinite alternate; }
-.ms-pst__ph { position: absolute; left: 1%; bottom: 0; z-index: 2; width: 29%; transform: translate(calc(var(--tx, 0) * 16px), calc(var(--ty, 0) * 12px)); transition: transform 500ms var(--ease-out-expo); animation: ms-float-b 7s ease-in-out infinite alternate; }
-.ms-pst__nav { display: contents; }
-.ms-pst__chip { position: absolute; z-index: 3; }
-.ms-pst__chip--smallbusiness { left: 4%; top: 2%; animation: ms-float-b 6s ease-in-out infinite alternate; }
-.ms-pst__chip--dashboard { right: 2%; top: 2%; animation: ms-float-a 7.5s ease-in-out infinite alternate; }
-.ms-pst__chip--app { left: 34%; bottom: 5%; animation: ms-float-a 8.5s ease-in-out infinite alternate-reverse; }
-.ms-pst .ms-pthumb { width: 36px; height: 36px; border-radius: 11px; }
 
 .ms-pdv { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center; gap: var(--space-5); width: 100%; min-width: 0; }
 .ms-pdv__glow { position: absolute; inset: 6% 8%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 45%, transparent), transparent); filter: blur(34px); pointer-events: none; }
@@ -158,17 +148,11 @@ a.ms-pchip:hover { border-color: var(--sky); background: var(--ink-raised); }
 .ms-pd-final__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-2); }
 
 @media (max-width: 479px) {
-  .ms-pst__chip .ms-pchip__t small { display: none; }
-  .ms-pst__chip { scale: 0.9; transform-origin: left top; }
-  .ms-pst__chip--dashboard { transform-origin: right top; }
-  .ms-pst__chip--app { transform-origin: left bottom; }
   .ms-pd-other { grid-template-columns: auto minmax(0, 1fr); }
   .ms-pd-other > .ms-icon { display: none; }
 }
 
 @media (min-width: 768px) {
-  .ms-pst { aspect-ratio: 1 / 0.86; }
-  .ms-pst__chip { padding-right: 18px; }
   .ms-pd-facts__panel { padding: var(--card-pad); }
   .ms-page .ms-pd-facts__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .ms-page .ms-pd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -195,7 +179,7 @@ a.ms-pchip:hover { border-color: var(--sky); background: var(--ink-raised); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ms-pst__pc, .ms-pst__ph, .ms-pst__chip, .ms-pdv__chip, .ms-page .ms-pdv__logo { animation: none; transform: none; transition: none; }
+  .ms-pdv__chip, .ms-page .ms-pdv__logo { animation: none; transform: none; transition: none; }
   .ms-pd-card, .ms-pd-card:hover, .ms-pd-other, .ms-pd-other:hover, .ms-pd-over__card, .ms-pd-over__card:hover { transform: none; transition: none; }
   .ms-pd-other:hover .ms-icon, .ms-pd-over__card:hover .ms-pd-over__go .ms-icon, .ms-pd-card:hover .ms-pd-card__more .ms-icon { transform: none; }
   .ms-tour__slot, .ms-tour__slot.is-on { transform: none; transition: none; }

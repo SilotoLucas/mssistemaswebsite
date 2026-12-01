@@ -3,7 +3,6 @@ import { Aurora } from '../../../shared/ui/aurora'
 import { Icon } from '../../../shared/ui/icon'
 import { SiteLink } from '../../../shared/ui/site-link'
 import { HeroShowcase } from './hero-showcase'
-import { useStageTilt } from './use-stage-tilt'
 
 const TRUST_POINTS = [
   'Suporte especializado no setor',
@@ -12,10 +11,8 @@ const TRUST_POINTS = [
 ] as const
 
 export const HeroSection = () => {
-  const heroRef = useStageTilt<HTMLElement>()
-
   return (
-    <section className="ms-hero ms-dark" ref={heroRef}>
+    <section className="ms-hero ms-dark">
       <Aurora />
       <div className="ms-wrap ms-hero__grid">
         <div className="ms-hero__copy">
