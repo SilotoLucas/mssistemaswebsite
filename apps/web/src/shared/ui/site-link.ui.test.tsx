@@ -5,7 +5,9 @@ import { SiteLink } from './site-link'
 
 describe('links do site', () => {
   test('um link para outro site abre em nova aba, sem dar acesso à página', () => {
-    renderWithRouter(<SiteLink href="https://www.instagram.com/mssistemas5">Instagram</SiteLink>)
+    renderWithRouter(
+      <SiteLink href="https://www.instagram.com/mssistemasoficial">Instagram</SiteLink>,
+    )
     const link = screen.getByRole('link', { name: 'Instagram' })
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toBe('noopener noreferrer')

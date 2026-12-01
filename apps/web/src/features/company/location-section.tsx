@@ -40,9 +40,11 @@ export const LocationSection = () => (
         <div className="ms-co-contact">
           <ContactRow icon="pin" label="Endereço">
             <address>
-              {COMPANY_ADDRESS_LINES[0]}
-              <br />
-              {COMPANY_ADDRESS_LINES[1]}
+              {COMPANY_ADDRESS_LINES.map((line) => (
+                <span className="ms-co-addr" key={line}>
+                  {line}
+                </span>
+              ))}
             </address>
           </ContactRow>
           <ContactRow icon="phone-call" label="Telefones">

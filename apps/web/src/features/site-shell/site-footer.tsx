@@ -2,6 +2,7 @@ import {
   COMPANY_ADDRESS_LINES,
   COMPANY_EMAIL,
   COMPANY_PHONES,
+  COMPANY_SOCIAL,
 } from '../../shared/config/company-info'
 import { NAVIGATION, SYSTEM_ACCESS } from '../../shared/config/site-config'
 import { BrandMark } from '../../shared/ui/brand-mark'
@@ -18,15 +19,15 @@ export const SiteFooter = () => (
           </span>
           <p>Software de gestão para funerárias, planos, cemitérios e crematórios desde 2005.</p>
           <div className="ms-social">
-            <SiteLink href="https://www.facebook.com/mssist" aria-label="Facebook da MS Sistemas">
-              <Icon name="facebook" />
-            </SiteLink>
-            <SiteLink
-              href="https://www.instagram.com/mssistemas5"
-              aria-label="Instagram da MS Sistemas"
-            >
-              <Icon name="instagram" />
-            </SiteLink>
+            {COMPANY_SOCIAL.map((social) => (
+              <SiteLink
+                href={social.href}
+                aria-label={`${social.name} da MS Sistemas`}
+                key={social.name}
+              >
+                <Icon name={social.icon} />
+              </SiteLink>
+            ))}
           </div>
         </div>
         <div className="ms-footer__cols">
@@ -50,20 +51,33 @@ export const SiteFooter = () => (
               ))}
             </ul>
           </nav>
-          <div>
+          <div className="ms-footer__reach">
             <p className="ms-footer__t">Contato</p>
             <address>
-              <span>
-                {COMPANY_ADDRESS_LINES[0]}
-                <br />
-                {COMPANY_ADDRESS_LINES[1]}
-              </span>
-              {COMPANY_PHONES.map((phone) => (
-                <a href={phone.href} key={phone.href}>
-                  {phone.label}
-                </a>
-              ))}
-              <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+              <ul className="ms-footer__contact">
+                <li>
+                  <Icon name="pin" size={18} />
+                  <span className="ms-footer__addr">
+                    {COMPANY_ADDRESS_LINES.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </span>
+                </li>
+                <li>
+                  <Icon name="phone" size={18} />
+                  <span className="ms-footer__phones">
+                    {COMPANY_PHONES.map((phone) => (
+                      <a href={phone.href} key={phone.href}>
+                        {phone.label}
+                      </a>
+                    ))}
+                  </span>
+                </li>
+                <li>
+                  <Icon name="mail" size={18} />
+                  <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
+                </li>
+              </ul>
             </address>
           </div>
         </div>

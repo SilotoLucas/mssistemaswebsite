@@ -46,6 +46,7 @@
 .ms-co-contact__row:last-child { border-bottom: 0; }
 .ms-page .ms-co-contact__row h3 { margin-bottom: 2px; font-size: 16px; line-height: 24px; }
 .ms-co-contact address { font-style: normal; }
+.ms-co-addr { display: block; }
 .ms-page .ms-co-phones { display: grid; }
 .ms-co-phones a, .ms-co-mail { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--brand-deep); font-size: var(--fs-body); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .ms-co-phones a:hover, .ms-co-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
