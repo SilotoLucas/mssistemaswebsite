@@ -36,7 +36,7 @@ const FeatureTile = ({ feature }: { readonly feature: Product['features'][number
 const ProductSlide = ({ product }: { readonly product: Product }) => (
   <div className={`ms-pdh ms-pdh--${product.slug}`}>
     <div className="ms-pdh__stage">
-      <ProductVisual slug={product.slug} decorative />
+      <ProductVisual slug={product.slug} decorative lazy />
     </div>
     <div className="ms-pdh__c">
       <p className="ms-pdh__tag">

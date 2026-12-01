@@ -14,10 +14,13 @@
     },
     "apps/web": {
       "entry": [
-        "src/**/*.ui.test.tsx"
+        "src/**/*.ui.test.tsx",
+        "src/prerender.tsx",
+        "scripts/prerender.ts"
       ],
       "project": [
-        "src/**/*.{ts,tsx}"
+        "src/**/*.{ts,tsx}",
+        "scripts/**/*.ts"
       ]
     },
     "packages/domain": {

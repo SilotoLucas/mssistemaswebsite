@@ -3,6 +3,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ink); }
 .ms-page { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.65; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; background: var(--white); }
 .ms-page { -webkit-user-select: none; user-select: none; }
+.ms-route-wait { min-height: 100vh; }
 .ms-page input, .ms-page textarea, .ms-page select, .ms-page [contenteditable] { -webkit-user-select: text; user-select: text; }
 .ms-page h1, .ms-page h2, .ms-page h3 { font-family: var(--font-display); color: var(--navy); margin: 0; font-weight: 800; text-wrap: balance; }
 .ms-page p { margin: 0; }

@@ -1,8 +1,11 @@
 import type { CSSProperties } from 'react'
 import './phone-frame.css'
 
+const SIZES = '(max-width: 767px) 220px, 280px'
+
 type PhoneFrameProps = {
   readonly src: string
+  readonly srcSet?: string
   readonly alt: string
   readonly width: number
   readonly height: number
@@ -15,6 +18,7 @@ const BEZEL_HEIGHT = 0.13
 
 export const PhoneFrame = ({
   src,
+  srcSet,
   alt,
   width,
   height,
@@ -29,6 +33,8 @@ export const PhoneFrame = ({
       <span className="ms-phone__cam" aria-hidden="true" />
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={srcSet ? SIZES : undefined}
         alt={alt}
         width={width}
         height={height}

@@ -168,6 +168,7 @@ const DashboardShowcase = ({ product }: { readonly product: Product }) => (
     <Reveal className="ms-pd-browser">
       <ScreenFrame
         src={DASHBOARD_SHOT.src}
+        srcSet={DASHBOARD_SHOT.srcSet}
         alt={DASHBOARD_SHOT.alt}
         width={DASHBOARD_SHOT.width}
         height={DASHBOARD_SHOT.height}

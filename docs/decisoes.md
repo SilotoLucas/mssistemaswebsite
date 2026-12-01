@@ -590,3 +590,41 @@ O dono do projeto notou que, em telas menores, os slides automáticos com setas 
 - **Travadas:** o desfoque de vidro (`backdrop-filter`) em cartões que se movem obriga o navegador a refazer o desfoque a cada quadro. Ele saiu dos cartões escuros das Soluções, dos cartões da Equipe e das etiquetas dentro dos slides (`ms-pchip`), que ganharam um fundo um pouco mais sólido. Na Equipe, os quadros lentos caíram de cerca de 66 para 15 por teste e, nas Soluções, de cerca de 60 para cerca de 33. Regra: não usar `backdrop-filter` em nada que se mova ou troque de slide.
 - **Números da home no celular:** "Desde 2005" encostava no número ao lado em 360 px. A fonte agora acompanha a largura e pode quebrar linha abaixo de 768 px.
 - **Cabeçalho no celular:** o logo novo é um pouco mais largo, e o menu (☰) saía da pílula entre 360 e 420 px. O botão usa a forma curta "Demonstração" até 419 px, e abaixo de 360 px o logo e o botão ficam um pouco menores.
+
+## 055. Desempenho: fontes no próprio site, páginas sob demanda e imagens no tamanho certo
+
+**Data:** 01/12/2026
+
+O relatório do Lighthouse do site de teste (celular) deu 78 em desempenho e 92 em SEO. Os pontos eram as fontes do Google bloqueando a primeira pintura, o JavaScript de todas as páginas baixado na Home, imagens bem maiores que o tamanho na tela e o `robots.txt` inexistente (o servidor devolvia a página do site no lugar dele).
+
+- **Fontes:** Inter e Manrope saíram do Google Fonts e ficam em `apps/web/src/assets/fonts` (só o alfabeto latino, em fonte variável), declaradas em `styles/fonts.css` com `font-display: swap`. O texto aparece na hora com a fonte do sistema e troca quando a fonte chega.
+- **Páginas sob demanda:** Soluções, Vídeos, Clientes, Suporte, Empresa, Equipe, Contato, Acessar sistemas e Política de Privacidade são carregadas com `lazy` em `app/app.tsx`. Home, soluções digitais e Demonstração continuam no pacote principal, porque a Home já usa partes delas. Enquanto a página chega, um bloco vazio (`ms-route-wait`) segura o rodapé no lugar.
+- **Âncoras:** o `ScrollManager` espera a página sob demanda aparecer (até 4 s) antes de rolar até o `#id`.
+- **Testes:** `renderRoute` agora é assíncrono e espera a página carregar. Use `await renderRoute(...)`.
+- **Imagens:**
+  - Logo do cabeçalho de 960 para 220 px, ícone do MS App de 560 para 192 px e logo do rodapé de 640 para 500 px, que agora carrega só perto da tela.
+  - As telas do app e do Dashboard ganharam versões de 400, 560 e 700 px (`srcSet`). O navegador escolhe pela largura e pela densidade da tela, então celulares de alta densidade continuam recebendo a imagem original, sem perder nitidez (decisão 042).
+  - As imagens da seção de soluções digitais da Home e os ícones das soluções carregam só perto da tela.
+- **Animações:** o brilho dos estados atendidos no mapa passou de `box-shadow` animado para a opacidade de uma camada, que não obriga o navegador a redesenhar a cada quadro. O brilho que corre no título da abertura (`ms-grad`) só anima em telas de 1024 px ou mais com mouse.
+- **SEO:** `apps/web/public/robots.txt` libera o site todo.
+- **Resultado no build local (Lighthouse, celular):** desempenho de 81 para 89 a 92, SEO de 92 para 100, primeira pintura de 2,9 s para 2,2 s, maior pintura de 4,1 s para 2,8 s e peso da Home de 813 KB para 388 KB. O número do site de teste pode variar, porque depende da rede e do servidor.
+- **Próximo passo:** gerar o HTML das páginas no build (decisão 056).
+
+## 056. HTML das páginas gerado no build
+
+**Data:** 01/12/2026
+
+Mesmo com a decisão 055, o título da Home só aparecia depois que o JavaScript baixava e montava a página. Agora o build gera o HTML pronto de cada página publicada, e o React só assume a página que já está na tela (hidratação).
+
+- **Como funciona:** `bun run build` roda o `vite build` e depois `apps/web/scripts/prerender.ts`. O script compila `src/prerender.tsx` para o servidor, renderiza cada rota de `PRERENDER_PAGES` e grava `dist/index.html` (Home) e `dist/<rota>.html` (por exemplo `solucoes.html`), com título, descrição e o CSS da página no `<head>`. O `index.html` vazio vira `dist/app-shell.html`, usado para rotas que não têm HTML pronto (Clientes, Contato, endereços antigos e a página 404).
+- **Servidor:** o Caddy do site procura `{path}`, depois `{path}.html` e por fim `app-shell.html` (`deploy/Caddyfile.site`).
+- **JavaScript depois da pintura:** nas páginas prontas, o JavaScript é pedido logo depois da primeira pintura. Os links já funcionam sem ele, e menu, carrossel e formulário passam a responder quando ele chega. No `main.tsx`, `hydrateRoot` assume a página pronta e `createRoot` monta a página vazia.
+- **Seções fora da tela:** na Home, as seções depois da abertura usam `content-visibility: auto`. O navegador só calcula o layout delas quando chegam perto da tela.
+- **Carrossel da abertura:** os slides escondidos só montam as imagens depois que o JavaScript chega (`useMounted`), e todas as imagens dos slides carregam sob demanda. Assim, elas não disputam a rede com o título.
+- **Logo do cabeçalho:** reduzido para 220 px, o suficiente para telas de alta densidade.
+- **Regras para quem mexe no site:**
+  - Uma página nova publicada entra em `PRERENDER_PAGES` (`src/prerender.tsx`). Se ela carrega sob demanda, informe a pasta da feature em `feature`, para o CSS dela ir no `<head>`.
+  - O primeiro desenho de um componente precisa ser igual no servidor e no navegador. Nada de `window`, `localStorage`, data atual ou número aleatório fora de `useEffect`.
+  - O build falha se uma página não terminar de renderizar.
+- **Testado e descartado:** colocar o CSS dentro do HTML ganhou só cerca de 0,1 s e faria o CSS deixar de ser reaproveitado pelo cache entre as páginas.
+- **Resultado no build local (Lighthouse, celular), Home:** desempenho de 89 a 92 para 94 a 96, primeira pintura de 2,2 s para 1,8 s, tempo de bloqueio de 160 a 240 ms para 0 a 30 ms. A maior pintura ficou entre 2,5 e 2,9 s. Soluções: 92 a 95.

@@ -11,7 +11,7 @@ import { SegmentsSection } from './sections/segments-section'
 import { SupportSection } from './sections/support-section'
 
 export const HomePage = () => (
-  <main>
+  <main className="ms-home">
     <title>MS Sistemas | Gestão para funerárias, planos, cemitérios e crematórios</title>
     <meta
       name="description"

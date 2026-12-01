@@ -1,7 +1,10 @@
 import './screen-frame.css'
 
+const SIZES = '(max-width: 1199px) 92vw, 1080px'
+
 type ScreenFrameProps = {
   readonly src: string
+  readonly srcSet?: string
   readonly alt: string
   readonly width: number
   readonly height: number
@@ -11,6 +14,7 @@ type ScreenFrameProps = {
 
 export const ScreenFrame = ({
   src,
+  srcSet,
   alt,
   width,
   height,
@@ -20,6 +24,8 @@ export const ScreenFrame = ({
   <figure className={`ms-shot ${className}`}>
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? SIZES : undefined}
       alt={alt}
       width={width}
       height={height}

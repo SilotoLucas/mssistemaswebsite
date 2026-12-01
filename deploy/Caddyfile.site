@@ -9,6 +9,6 @@
 	@pagina not path /assets/*
 	header @estatico Cache-Control "public, max-age=31536000, immutable"
 	header @pagina Cache-Control "no-cache"
-	try_files {path} /index.html
+	try_files {path} {path}.html /app-shell.html
 	file_server
 }

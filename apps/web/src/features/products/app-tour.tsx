@@ -68,6 +68,7 @@ export const AppTour = ({ steps }: AppTourProps) => {
           >
             <PhoneFrame
               src={screen.src}
+              srcSet={screen.srcSet}
               alt={index === active ? screen.alt : ''}
               width={screen.width}
               height={screen.height}

@@ -1,6 +1,6 @@
 # Deploy na VM
 
-O site é estático. A imagem `deploy/Dockerfile` roda `bun run build` e entrega a pasta `dist` num Caddy pequeno (`deploy/Caddyfile.site`), com fallback para `index.html` por causa das rotas do React Router. O Caddy do Abanou, que já é o proxy único da VM, cuida do HTTPS e encaminha o domínio para esse contêiner pela rede `borda`.
+O site é estático. A imagem `deploy/Dockerfile` roda `bun run build` e entrega a pasta `dist` num Caddy pequeno (`deploy/Caddyfile.site`), que entrega o HTML pronto de cada página (`/solucoes` vira `solucoes.html`) e usa `app-shell.html` para as rotas sem HTML pronto (decisão 056). O Caddy do Abanou, que já é o proxy único da VM, cuida do HTTPS e encaminha o domínio para esse contêiner pela rede `borda`.
 
 ```
 internet ──443──> caddy do Abanou ──> mssistemas-web:80 (rede borda)

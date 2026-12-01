@@ -48,6 +48,8 @@ Uma porta só nasce quando existe um segundo implementador real, um teste sem I/
 - A logo é a 2D original, pelo componente `BrandMark`: `compact` (só globo e "MS") no cabeçalho e `full` (a 3D completa, com texto branco) no rodapé. A fonte é `docs/referencias/design-v1/assets/img/ms-logo.webp`. A logo 3D (`docs/referencias/logo-3d`) não é mais usada.
 - Textos em português do Brasil, com WCAG 2.1 AA e áreas de toque de pelo menos 44 px.
 - As telas e o ícone do MS App ficam em `apps/web/src/assets/app`. Os originais enviados, sem tratamento, ficam em `docs/referencias/ms-app/originais` (ver o `README.md` da pasta).
+- As páginas que não são a Home nem as soluções digitais carregam sob demanda (`lazy` em `app/app.tsx`). Nos testes, use `await renderRoute(...)`. Imagens grandes de tela ganham versões menores em `srcSet` (decisão 055).
+- O build gera o HTML de cada página publicada (`src/prerender.tsx` e `scripts/prerender.ts`). Página nova publicada entra em `PRERENDER_PAGES`. O primeiro desenho de um componente precisa ser igual no servidor e no navegador: nada de `window`, data ou número aleatório fora de `useEffect` (decisão 056).
 - O descritivo dos módulos do sistema fica em `docs/modulos.md`. Consulte-o antes de escrever sobre um módulo e mantenha-o igual ao catálogo `shared/config/solutions-catalog.ts`.
 
 ## Nunca

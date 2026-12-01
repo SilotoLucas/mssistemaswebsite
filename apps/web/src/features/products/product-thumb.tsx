@@ -37,6 +37,8 @@ export const ProductThumb = ({ slug, className = '' }: ProductThumbProps) => {
       alt=""
       width={logo.width}
       height={logo.height}
+      loading="lazy"
+      decoding="async"
       draggable={false}
     />
   )
